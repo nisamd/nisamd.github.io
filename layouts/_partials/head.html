@@ -23,6 +23,9 @@
 {{ if .Store.Get "hasMath" }}
 <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
 {{ end }}
+{{ if .Store.Get "hasMermaid" }}
+{{ with resources.Get "js/mermaid.js" | minify | fingerprint }}<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+{{ end }}
 {{ if and hugo.IsProduction site.Params.goatcounter }}
 {{ with resources.Get "js/goatcounter.js" | minify | fingerprint }}
 <script data-goatcounter="https://{{ site.Params.goatcounter }}.goatcounter.com/count" async src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>

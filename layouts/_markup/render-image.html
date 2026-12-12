@@ -1,0 +1,27 @@
+{{- /*
+  Images in Markdown. Beyond the usual ![alt](src "title"):
+  - ![alt|400](photo.jpg) sets the width in pixels, like Obsidian does.
+  - If photo-dark.jpg sits next to photo.jpg (same folder, "-dark" before the extension),
+    it is shown instead in dark mode.
+*/ -}}
+{{- $alt := .PlainText }}
+{{- $width := "" }}
+{{- with findRESubmatch `^(.*?)\s*\|\s*(\d+)$` $alt 1 }}
+  {{- $alt = index (index . 0) 1 }}
+  {{- $width = index (index . 0) 2 }}
+{{- end }}
+{{- $src := (urls.Parse .Destination).Path }}{{/* decodes %20 from Obsidian links */}}
+{{- if (urls.Parse .Destination).IsAbs }}{{ $src = .Destination }}{{ end }}
+{{- $dark := "" }}
+{{- $ext := path.Ext $src }}
+{{- $darkDest := printf "%s-dark%s" (strings.TrimSuffix $ext $src) $ext }}
+{{- $res := .PageInner.Resources.Get $src }}
+{{- if $res }}
+  {{- $src = $res.RelPermalink }}
+  {{- with .PageInner.Resources.Get $darkDest }}{{ $dark = .RelPermalink }}{{ end }}
+{{- else if hasPrefix $src "/" }}
+  {{- if fileExists (path.Join "static" $darkDest) }}{{ $dark = $darkDest | relURL }}{{ end }}
+  {{- $src = $src | relURL }}
+{{- end }}
+<img src="{{ $src }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }} loading="lazy"{{ if $dark }} class="img-light"{{ end }}>
+{{- with $dark }}<img src="{{ . }}" alt="{{ $alt }}"{{ with $.Title }} title="{{ . }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }} loading="lazy" class="img-dark">{{ end -}}

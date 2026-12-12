@@ -77,7 +77,7 @@ h1 { font-size: 2.4rem; margin: 0 0 1rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .container { max-width: 720px; margin: 0 auto; padding-inline: 20px; }
 .container-wide { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
-.label {
+.label:not(svg *) {  /* not inside Mermaid diagrams, which use the same class */
   font: 600 .75rem var(--mono);
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -291,7 +291,15 @@ h1 { font-size: 2.4rem; margin: 0 0 1rem; }
 .prose h3 { font-size: 1.2em; margin: 1.8em 0 .6em; scroll-margin-top: 80px; }
 .prose li { margin: .3em 0; }
 .prose sup { line-height: 0; }
-.prose img { max-width: 100%; height: auto; border-radius: 8px; }
+.prose img { display: block; margin-inline: auto; max-width: 100%; height: auto; border-radius: 8px; }
+/* photo.jpg + photo-dark.jpg (layouts/_markup/render-image.html): show the one matching the theme */
+.prose .img-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .prose .img-light { display: none; }
+  :root:not([data-theme="light"]) .prose .img-dark { display: block; }
+}
+:root[data-theme="dark"] .prose .img-light { display: none; }
+:root[data-theme="dark"] .prose .img-dark { display: block; }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 2.5em 0; }
 .prose blockquote { margin-inline: 0; padding: .2em 0 .2em 1.1em; border-left: 3px solid var(--accent); color: var(--muted); font-style: italic; }
 .prose blockquote p:last-child { margin-bottom: 0; }
@@ -306,13 +314,20 @@ h1 { font-size: 2.4rem; margin: 0 0 1rem; }
   line-height: 1.65;
 }
 .prose .highlight code { background: none; padding: 0; font-size: inherit; }
-.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .92em; }
+.prose table { display: block; width: fit-content; max-width: 100%; margin-inline: auto; overflow-x: auto; border-collapse: collapse; font-size: .92em; }
 .prose th, .prose td { padding: .5em .9em; border-bottom: 1px solid var(--border); }
 .prose th { text-align: left; font-weight: 600; }
 .prose .katex { font-size: 1.1em; }
 .prose .katex-display { margin: 1.4em 0; overflow-x: auto; overflow-y: hidden; padding: .2em 0; }
 .prose .footnotes { font-size: .88em; color: var(--muted); border-top: 1px solid var(--border); margin-top: 3em; padding-top: 1em; }
 .prose .footnotes hr { display: none; }
+
+/* Mermaid diagrams (assets/js/mermaid.js); the source is hidden until it's drawn */
+.prose pre.mermaid { margin: 0 0 1.25em; padding: 0; background: none; text-align: center; overflow-x: auto; color: transparent; font-size: .85em; }
+.prose pre.mermaid[data-processed] { color: inherit; }
+.prose pre.mermaid svg { max-width: 100%; height: auto; }
+.prose pre.mermaid :is(.edgeLabel, .edgeLabel p, .labelBkg) { background: none !important; }  /* arrow labels without a box */
+.prose pre.mermaid .edgeLabel rect { fill: none !important; }
 
 /* GitHub issue cards (layouts/_shortcodes/github-issue.html) */
 .gh-issue { --state: var(--gh-open); margin: 0 0 1.25em; border: 1px solid var(--border); border-left: 3px solid var(--state); border-radius: 10px; background: var(--surface); font-size: .9em; line-height: 1.5; }
