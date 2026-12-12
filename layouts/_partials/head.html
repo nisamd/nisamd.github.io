@@ -12,6 +12,7 @@
 {{ template "_internal/twitter_cards.html" . }}
 <script>
   // Apply saved theme and text size before first paint to avoid a flash.
+  document.documentElement.dataset.js = '1';
   try {
     const theme = localStorage.getItem('theme');
     if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
