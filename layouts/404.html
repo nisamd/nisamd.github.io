@@ -1,0 +1,10 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>Page not found</h1>
+  <div class="intro"><p>This page doesn't exist, or it moved somewhere else.</p></div>
+  <p class="actions">
+    <a class="button button-primary" href="{{ "/blog/" | relURL }}">Read the blog →</a>
+    <a class="button" href="{{ "/" | relURL }}">Go home</a>
+  </p>
+</header>
+{{ end }}

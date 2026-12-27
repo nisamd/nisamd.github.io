@@ -7,4 +7,4 @@ description: "Researcher and software developer interested in AI, Embedded Syste
 
 I'm a researcher and software developer interested in **AI**, **Embedded Systems**, and **Computers**.
 
-This is a place for things I learn, build, and think about, from research papers and programming notes, homelab experiments, and everyday observations.
+This is a place for things I learn, build, and think about, from research papers and programming notes to homelab experiments and everyday observations.

@@ -1,0 +1,35 @@
+{{- /* RSS with full posts. Feed readers ignore the site's CSS and JS, so links become absolute,
+       diagrams become a link to the post, and only the light version of an image is kept. */ -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{{ if ne .Section "blog" }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ .Description | default site.Params.description }}</description>
+    <language>{{ site.Language.Locale }}</language>
+    {{- $pages := .RegularPages }}
+    {{- with index $pages.ByLastmod.Reverse 0 }}
+    <lastBuildDate>{{ .Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "rss" }}
+    <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml"/>
+    {{- end }}
+    {{- range $pages }}
+    {{- $link := .Permalink }}
+    {{- $diagram := printf `<p><a href="%s">See the diagram in the post</a></p>` $link }}
+    {{- $content := .Content
+      | replaceRE `(?s)<pre class="mermaid">.*?</pre>` $diagram
+      | replaceRE `<img [^>]*class="img-dark"[^>]*>` ""
+      | replaceRE `(src|href)="/([^/"][^"]*)?"` (printf `$1="%s$2"` site.BaseURL)
+      | replaceRE `href="#` (printf `href="%s#` $link) }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ $link }}</link>
+      <guid>{{ $link }}</guid>
+      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <description>{{ .Description | default .Summary | plainify }}</description>
+      <content:encoded>{{ $content | transform.XMLEscape | safeHTML }}</content:encoded>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

@@ -15,4 +15,4 @@ Beyond research, this blog has room for Linux, networking, hardware experiments,
 
 ## Contact
 
-Email me at [nbr.smd@gmail.com](mailto:nbr.smd@gmail.com), or find me on [Twitter](https://x.com/NimaNotFound) and [GitHub](https://github.com/nisamd).
+Email me at [nbr.smd@gmail.com](mailto:nbr.smd@gmail.com), message me on [Telegram](https://t.me/NimaSamadi007), or find me on [GitHub](https://github.com/nisamd), [Twitter](https://x.com/NimaNotFound), and [Instagram](https://www.instagram.com/nimanotfound).

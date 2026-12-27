@@ -1,0 +1,3 @@
+{{- /* Math in the RSS feed: MathML only, since feed readers don't load the KaTeX styles. */ -}}
+{{- $opts := dict "output" "mathml" "displayMode" (eq .Type "block") }}
+{{- with try (transform.ToMath .Inner $opts) }}{{ with .Value }}{{ . }}{{ end }}{{ end -}}

@@ -5,6 +5,8 @@ date: 2026-12-13T00:25:00+03:30
 tags:
   - self-hosting
   - homelab
+images:
+  - glance.webp
 draft: false
 ---
 

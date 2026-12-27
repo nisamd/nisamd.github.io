@@ -8,8 +8,8 @@ capitalizeListTitles = false
   description = "Notes on machine learning, reinforcement learning, computer systems, and things learned along the way."
   author = "Nima Samadi"
   github = "https://github.com/nisamd"
-  twitter = "https://x.com/NimaNotFound"
   email = "nbr.smd@gmail.com"
+  images = ["og.png"]  # link preview image; a post can set its own with "images: [photo.webp]"
   goatcounter = "nisamd"  # visit stats at https://nisamd.goatcounter.com; counted only on the published site
 
   [params.social]
