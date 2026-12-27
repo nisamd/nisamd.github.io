@@ -1,7 +1,7 @@
 ---
 title: On the power of SSH
 description: Some SSH features I use daily.
-date: 2026-12-28
+date: 2026-12-28T00:00:00+03:30
 tags:
   - Linux
   - shpool
